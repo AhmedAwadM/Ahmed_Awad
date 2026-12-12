@@ -1,0 +1,111 @@
+---
+import { SITE } from '../../config/site';
+import { type Locale } from '../../i18n/translations';
+import Icon from '../Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isAr = locale === 'ar';
+---
+
+<div class="mx-auto max-w-4xl space-y-6 pb-4">
+  <!-- Full Unobstructed Opening Artwork -->
+  <div
+    class="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-night-900 shadow-lg ring-1 ring-sea-600/10"
+  >
+    <img
+      src={SITE.heroImage}
+      alt={isAr ? `${SITE.verseAr} — ${SITE.nameAr}` : `${SITE.verseEn} — ${SITE.nameEn}`}
+      width="1600"
+      height="900"
+      fetchpriority="high"
+      class="aspect-[16/9] w-full object-cover object-center sm:aspect-[16/8.6]"
+    />
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-night-950/50 via-night-950/15 to-transparent sm:h-18"
+    >
+    </div>
+  </div>
+
+  <!-- Launching Soon + Motto + Contact Card -->
+  <section class="surface-card rounded-3xl p-6 shadow-sm sm:p-10">
+    <div class="mx-auto max-w-2xl space-y-5 text-center">
+      <!-- Launching Soon Pill -->
+      <div
+        class="inline-flex items-center gap-2.5 rounded-full border border-dawn-400/40 bg-dawn-300/20 px-4 py-1.5 text-xs font-bold text-dawn-600 dark:border-dawn-400/30 dark:bg-dawn-600/15 dark:text-dawn-300"
+      >
+        <span class="relative flex h-2 w-2">
+          <span
+            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-dawn-500 opacity-75 dark:bg-dawn-300"
+          ></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-dawn-500 dark:bg-dawn-300"></span>
+        </span>
+        <span>{isAr ? 'قريباً الانطلاق' : 'Launching Soon'}</span>
+      </div>
+
+      <!-- Name & Motto -->
+      <h1
+        class="font-heading flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+      >
+        <span class="whitespace-nowrap">{isAr ? SITE.nameAr : SITE.nameEn}</span>
+        <span class="font-normal text-[var(--border-subtle)]" aria-hidden="true">|</span>
+        <span class="whitespace-nowrap text-sea-600 dark:text-sea-400">
+          {isAr ? SITE.mottoAr : SITE.mottoEn}
+        </span>
+      </h1>
+
+      <!-- Calm Description -->
+      <p
+        class="mx-auto max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base"
+        style={isAr ? 'font-family: var(--font-reading); line-height: 1.95;' : undefined}
+      >
+        {
+          isAr
+            ? 'نُجهّز هذه المساحة بهدوء لتجمع التطبيقات والمقالات والاهتمامات في مكان واحد. يسعدني تواصلك معي في أي وقت عبر الروابط التالية حتى موعد الانطلاق بإذن الله.'
+            : 'Thoughtfully preparing this personal space to bring together apps, writings, and interests in one calm home. Feel free to reach out anytime via the links below.'
+        }
+      </p>
+    </div>
+
+    <!-- Contact Links -->
+    <div class="mt-8 border-t border-[var(--border-subtle)] pt-7">
+      <p class="mb-4 text-center text-xs font-semibold text-[var(--text-secondary)]">
+        {isAr ? 'تواصل معي' : 'Get in Touch'}
+      </p>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {
+          SITE.social.map((item) => (
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="surface-subtle group flex items-center justify-between gap-3 rounded-2xl p-4 transition-all hover:-translate-y-0.5 hover:border-sea-400 hover:bg-[var(--bg-surface)] hover:shadow-sm"
+            >
+              <div class="flex items-center gap-3.5">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sea-100/80 text-sea-700 transition-colors group-hover:bg-sea-600 group-hover:text-white dark:bg-night-700 dark:text-sea-300 dark:group-hover:bg-sea-500 dark:group-hover:text-night-950">
+                  <Icon name={item.id} class="h-5 w-5" />
+                </span>
+                <div class="text-start">
+                  <p class="font-heading text-sm font-bold text-[var(--text-primary)]">
+                    {isAr ? item.labelAr : item.labelEn}
+                  </p>
+                  <p class="text-xs text-[var(--text-secondary)]">
+                    {isAr ? item.handleAr : item.handleEn}
+                  </p>
+                </div>
+              </div>
+              <Icon
+                name="external"
+                class="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-colors group-hover:text-sea-600 dark:group-hover:text-sea-300"
+              />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</div>

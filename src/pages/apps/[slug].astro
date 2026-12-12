@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppDetailView from '../../components/views/AppDetailView.astro';
+import { SITE } from '../../config/site';
+
+export async function getStaticPaths() {
+  if (SITE.launchingSoon) return [];
+  const apps = await getCollection('apps');
+  return apps.map((app) => ({
+    params: { slug: app.id },
+    props: { app },
+  }));
+}
+
+const { app } = Astro.props;
+---
+
+<BaseLayout
+  locale="ar"
+  title={app.data.nameAr}
+  description={app.data.summaryAr}
+  ogImage={app.data.icon}
+>
+  <AppDetailView app={app} locale="ar" />
+</BaseLayout>

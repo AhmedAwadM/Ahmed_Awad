@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { SITE } from '../../config/site';
+import { getLocalizedPath, getTranslations, type Locale } from '../../i18n/translations';
+import Icon from '../Icon.astro';
+
+interface Props {
+  app: CollectionEntry<'apps'>;
+  locale: Locale;
+}
+
+const { app, locale } = Astro.props;
+const t = getTranslations(locale);
+const d = app.data;
+const isAr = locale === 'ar';
+
+const appName = isAr ? d.shortNameAr : d.shortNameEn;
+const privacy = isAr ? d.privacyAr : d.privacyEn;
+const backHref = getLocalizedPath(`/apps/${app.id}`, locale);
+---
+
+<article class="mx-auto max-w-3xl space-y-8" data-pagefind-ignore>
+  <div>
+    <a
+      href={backHref}
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-sea-600 dark:hover:text-sea-300"
+    >
+      <Icon name={isAr ? 'arrow-right' : 'arrow-left'} class="h-4 w-4" />
+      <span>{t.apps.backToApp}</span>
+    </a>
+  </div>
+
+  <header class="surface-card rounded-3xl p-6 sm:p-8">
+    <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-sage-600/12 px-3 py-1 text-xs font-semibold text-sage-600 dark:bg-sage-400/15 dark:text-sage-400">
+      <Icon name="shield" class="h-4 w-4" />
+      <span>{t.apps.privacyPolicy}</span>
+    </div>
+    <h1 class="font-heading text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+      {t.apps.privacyTitlePrefix} {appName}
+    </h1>
+    <p class="mt-2 text-xs text-[var(--text-secondary)]">
+      {t.apps.updated}: {privacy.lastUpdated} · {isAr ? SITE.nameAr : SITE.nameEn}
+    </p>
+    <p
+      class="mt-4 text-base leading-relaxed text-[var(--text-secondary)]"
+      style={isAr ? 'font-family: var(--font-reading);' : undefined}
+    >
+      {privacy.summary}
+    </p>
+  </header>
+
+  <div class="space-y-4">
+    {
+      privacy.sections.map((section) => (
+        <section class="surface-card rounded-2xl p-6">
+          <h2 class="font-heading mb-2 text-lg font-bold text-[var(--text-primary)]">
+            {section.title}
+          </h2>
+          <p
+            class="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base"
+            style={isAr ? 'font-family: var(--font-reading);' : undefined}
+          >
+            {section.body}
+          </p>
+        </section>
+      ))
+    }
+  </div>
+</article>

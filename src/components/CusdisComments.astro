@@ -1,0 +1,87 @@
+---
+import { SITE } from '../config/site';
+import { getTranslations } from '../i18n/translations';
+
+interface Props {
+  pageId: string;
+  pageUrl: string;
+  pageTitle: string;
+}
+
+const { pageId, pageUrl, pageTitle } = Astro.props;
+const t = getTranslations('ar');
+const isConfigured = Boolean(SITE.cusdis.appId);
+---
+
+<section class="surface-card rounded-2xl p-6 sm:p-8" id="comments" data-pagefind-ignore>
+  <div class="mb-6 space-y-1">
+    <h2 class="font-heading text-xl font-bold text-[var(--text-primary)]">
+      {t.articles.commentsTitle}
+    </h2>
+    <p class="text-sm text-[var(--text-secondary)]">
+      {t.articles.commentsSubtitle}
+    </p>
+  </div>
+
+  {
+    isConfigured ? (
+      <>
+        <div
+          id="cusdis_thread"
+          data-host={SITE.cusdis.host}
+          data-app-id={SITE.cusdis.appId}
+          data-page-id={pageId}
+          data-page-url={pageUrl}
+          data-page-title={pageTitle}
+          data-theme="auto"
+        />
+        <script is:inline define:vars={{ cusdisHost: SITE.cusdis.host }}>
+          (function () {
+            const thread = document.getElementById('cusdis_thread');
+            if (!thread) return;
+
+            const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+            thread.setAttribute('data-theme', currentTheme);
+
+            const langScript = document.createElement('script');
+            langScript.src = `${cusdisHost}/js/widget/lang/ar.js`;
+            langScript.defer = true;
+            document.body.appendChild(langScript);
+
+            const mainScript = document.createElement('script');
+            mainScript.src = `${cusdisHost}/js/cusdis.es.js`;
+            mainScript.async = true;
+            mainScript.defer = true;
+            document.body.appendChild(mainScript);
+
+            window.addEventListener('masa3a:theme-change', (e) => {
+              const nextTheme = e.detail?.theme || 'light';
+              thread.setAttribute('data-theme', nextTheme);
+              if (window.CUSDIS && typeof window.CUSDIS.setTheme === 'function') {
+                window.CUSDIS.setTheme(nextTheme);
+              }
+            });
+          })();
+        </script>
+      </>
+    ) : (
+      <div class="surface-subtle rounded-xl p-5 text-sm leading-relaxed text-[var(--text-secondary)]">
+        <p class="font-medium text-[var(--text-primary)]">{t.articles.commentsSetupNotice}</p>
+        <p class="mt-2 text-xs">
+          للتفعيل: سجّل حساباً مجانياً على{' '}
+          <a
+            href="https://cusdis.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-sea-600 underline underline-offset-4 dark:text-sea-400"
+          >
+            cusdis.com
+          </a>{' '}
+          وانسخ <code class="rounded bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[11px]">data-app-id</code>{' '}
+          إلى <code class="rounded bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[11px]">SITE.cusdis.appId</code>{' '}
+          في <code class="rounded bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[11px]">src/config/site.ts</code>.
+        </p>
+      </div>
+    )
+  }
+</section>

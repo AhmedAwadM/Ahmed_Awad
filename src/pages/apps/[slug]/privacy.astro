@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AppPrivacyView from '../../../components/views/AppPrivacyView.astro';
+import { SITE } from '../../../config/site';
+import { getTranslations } from '../../../i18n/translations';
+
+export async function getStaticPaths() {
+  if (SITE.launchingSoon) return [];
+  const apps = await getCollection('apps');
+  return apps.map((app) => ({
+    params: { slug: app.id },
+    props: { app },
+  }));
+}
+
+const { app } = Astro.props;
+const t = getTranslations('ar');
+---
+
+<BaseLayout
+  locale="ar"
+  title={`${t.apps.privacyTitlePrefix} ${app.data.shortNameAr}`}
+  description={app.data.privacyAr.summary}
+  pagefindIgnore
+>
+  <AppPrivacyView app={app} locale="ar" />
+</BaseLayout>

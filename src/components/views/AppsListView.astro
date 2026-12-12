@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import { getTranslations, type Locale } from '../../i18n/translations';
+import AppCard from '../AppCard.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.order);
+
+const filters = [
+  { id: 'all', label: t.apps.allFilter },
+  { id: 'apk', label: t.apps.filterApk },
+  { id: 'pwa', label: t.apps.filterPwa },
+  { id: 'github', label: t.apps.filterGithub },
+  { id: 'googlePlay', label: t.apps.filterPlay },
+];
+---
+
+<div class="space-y-8">
+  <header class="space-y-3 border-b border-[var(--border-subtle)] pb-6">
+    <h1 class="font-heading text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+      {t.apps.pageTitle}
+    </h1>
+    <p class="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+      {t.apps.pageDescription}
+    </p>
+
+    <!-- Platform Filter Pills -->
+    <div class="flex flex-wrap gap-2 pt-2" role="group" aria-label={t.apps.pageTitle}>
+      {
+        filters.map((f, idx) => (
+          <button
+            type="button"
+            data-app-filter={f.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'app-filter-btn rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors',
+              idx === 0
+                ? 'border-sea-600 bg-sea-600 text-white dark:border-sea-500 dark:bg-sea-500 dark:text-night-950'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-sea-400 hover:text-[var(--text-primary)]',
+            ]}
+          >
+            {f.label}
+          </button>
+        ))
+      }
+    </div>
+  </header>
+
+  <div id="apps-grid" class:list={['grid gap-5', apps.length === 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2']}>
+    {apps.map((app) => <AppCard app={app} locale={locale} />)}
+  </div>
+
+  <p id="apps-empty" class="surface-subtle hidden rounded-2xl p-8 text-center text-sm text-[var(--text-secondary)]">
+    {t.apps.noAppsMatch}
+  </p>
+</div>
+
+<script is:inline>
+  (function () {
+    const buttons = document.querySelectorAll('.app-filter-btn');
+    const cards = document.querySelectorAll('#apps-grid article[data-platforms]');
+    const emptyMsg = document.getElementById('apps-empty');
+    if (!buttons.length || !cards.length) return;
+
+    const activeClasses = [
+      'border-sea-600',
+      'bg-sea-600',
+      'text-white',
+      'dark:border-sea-500',
+      'dark:bg-sea-500',
+      'dark:text-night-950',
+    ];
+    const inactiveClasses = [
+      'border-[var(--border-subtle)]',
+      'bg-[var(--bg-surface)]',
+      'text-[var(--text-secondary)]',
+    ];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.appFilter || 'all';
+
+        buttons.forEach((b) => {
+          const isCurrent = b === btn;
+          b.setAttribute('aria-pressed', String(isCurrent));
+          activeClasses.forEach((c) => b.classList.toggle(c, isCurrent));
+          inactiveClasses.forEach((c) => b.classList.toggle(c, !isCurrent));
+        });
+
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const platforms = (card.dataset.platforms || '').split(',');
+          const match = selected === 'all' || platforms.includes(selected);
+          card.classList.toggle('hidden', !match);
+          if (match) visibleCount++;
+        });
+
+        emptyMsg?.classList.toggle('hidden', visibleCount > 0);
+      });
+    });
+  })();
+</script>

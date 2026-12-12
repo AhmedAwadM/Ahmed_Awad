@@ -1,0 +1,90 @@
+---
+import { SITE } from '../config/site';
+import { getTranslations, type Locale } from '../i18n/translations';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  compact?: boolean;
+}
+
+const { locale, compact = false } = Astro.props;
+const t = getTranslations(locale);
+const hasAction = Boolean(SITE.newsletter.actionUrl);
+---
+
+<section
+  class:list={[
+    'relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-gradient-to-br from-sea-50/90 via-[var(--bg-surface)] to-dawn-300/15 dark:from-night-800 dark:via-night-800/95 dark:to-sea-900/40',
+    compact ? 'p-6 sm:p-7' : 'p-7 sm:p-10',
+  ]}
+  data-pagefind-ignore
+>
+  <div class="relative z-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <div class="max-w-lg space-y-2">
+      <div class="inline-flex items-center gap-2 text-xs font-semibold text-sea-600 dark:text-dawn-300">
+        <Icon name="sparkles" class="h-4 w-4" />
+        <span>{locale === 'ar' ? SITE.mottoAr : SITE.mottoEn}</span>
+      </div>
+      <h2 class="font-heading text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+        {t.newsletter.title}
+      </h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        {t.newsletter.description}
+      </p>
+    </div>
+
+    <div class="w-full max-w-md space-y-3">
+      <form
+        class="newsletter-form flex flex-col gap-2.5 sm:flex-row"
+        action={hasAction ? SITE.newsletter.actionUrl : undefined}
+        method={hasAction ? 'post' : undefined}
+        target={hasAction ? '_blank' : undefined}
+        data-configured={hasAction ? 'true' : 'false'}
+        data-success={t.newsletter.successMessage}
+      >
+        <input
+          type="email"
+          name={SITE.newsletter.emailFieldName}
+          required
+          placeholder={t.newsletter.placeholder}
+          aria-label={t.newsletter.placeholder}
+          class="w-full flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-sea-500 focus:outline-none"
+        />
+        <button
+          type="submit"
+          class="inline-flex shrink-0 items-center justify-center rounded-xl bg-sea-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sea-700 dark:bg-sea-500 dark:hover:bg-sea-400 dark:text-night-950"
+        >
+          {t.newsletter.submit}
+        </button>
+      </form>
+
+      <p class="newsletter-feedback hidden text-xs leading-relaxed text-sea-700 dark:text-sea-300" role="status"></p>
+
+      <div class="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+        <Icon name="rss" class="h-3.5 w-3.5 text-dawn-500 dark:text-dawn-300" />
+        <a href="/rss.xml" class="underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[var(--text-primary)]">
+          {t.newsletter.rssLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  document.querySelectorAll('.newsletter-form').forEach((form) => {
+    if (form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+    form.addEventListener('submit', (e) => {
+      if (form.dataset.configured !== 'true') {
+        e.preventDefault();
+        const feedback = form.parentElement?.querySelector('.newsletter-feedback');
+        if (feedback) {
+          feedback.textContent = form.dataset.success || '';
+          feedback.classList.remove('hidden');
+        }
+        form.reset();
+      }
+    });
+  });
+</script>

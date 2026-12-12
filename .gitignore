@@ -1,0 +1,30 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment
+.env
+.env.production
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# =====================================================================
+# محتوى محلي قيد التعديل (لا يُرفع إلى GitHub أثناء وضع «قريباً الانطلاق»)
+# احذف السطرين التاليين مع تحويل launchingSoon إلى false عند إطلاق الموقع الكامل
+# =====================================================================
+src/content/**/*.md
+public/images/apps/
+bab4e208-0736-499e-86e8-dc955e33b9e0.webp

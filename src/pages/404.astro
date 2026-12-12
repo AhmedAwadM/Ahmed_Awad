@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout locale="ar" title="الصفحة غير موجودة" pagefindIgnore>
+  <section class="surface-card mx-auto my-12 max-w-xl rounded-3xl p-8 text-center sm:p-12">
+    <p class="font-heading text-5xl font-bold text-sea-600 dark:text-sea-400">404</p>
+    <h1 class="font-heading mt-4 text-2xl font-bold text-[var(--text-primary)]">
+      لم نعثر على هذه الصفحة
+    </h1>
+    <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+      {SITE.launchingSoon
+        ? 'الموقع في مرحلة التجهيز وقريباً الانطلاق بإذن الله. يمكنك العودة إلى الصفحة الرئيسية.'
+        : 'ربما تغيّر الرابط أو نُقلت الصفحة. يمكنك العودة إلى الصفحة الرئيسية أو استخدام البحث السريع.'}
+    </p>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 rounded-xl bg-sea-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sea-700 dark:bg-sea-500 dark:text-night-950"
+      >
+        <span>الرئيسية</span>
+        <Icon name="arrow-left" class="h-4 w-4" />
+      </a>
+      <a
+        href="/en/"
+        class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-sea-400"
+      >
+        <span>English Home</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

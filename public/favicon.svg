@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#132337" />
+      <stop offset="58%" stop-color="#1E5C84" />
+      <stop offset="100%" stop-color="#3B82B6" />
+    </linearGradient>
+    <linearGradient id="dawn" x1="12" y1="36" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8BC7C" />
+      <stop offset="100%" stop-color="#62A8D8" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#sky)" />
+  <!-- Crescent Moon -->
+  <path d="M44.5 14.5a9.5 9.5 0 1 0 9 12.6 7.5 7.5 0 1 1-9-12.6Z" fill="#F0D5A8" />
+  <!-- Subtle Stars -->
+  <circle cx="22" cy="18" r="1.5" fill="#ECF3F9" opacity="0.9" />
+  <circle cx="31" cy="14" r="1.1" fill="#ECF3F9" opacity="0.7" />
+  <circle cx="16" cy="26" r="1.1" fill="#F0D5A8" opacity="0.8" />
+  <!-- Coastal Mountain Silhouette -->
+  <path d="M8 44 L22 31 L33 39 L41 34 L56 44 Z" fill="#132337" opacity="0.55" />
+  <!-- Calm Sea Waves -->
+  <path d="M10 46.5 C18 43.5, 26 49.5, 34 46.5 C42 43.5, 48 49, 54 46.5" stroke="url(#dawn)" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M16 53 C24 50.5, 32 55.5, 40 53 C45 51.3, 49 52.8, 52 52" stroke="#8AC2E6" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+</svg>

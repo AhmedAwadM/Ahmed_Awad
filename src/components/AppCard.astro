@@ -1,0 +1,154 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getLocalizedPath, getTranslations, type Locale } from '../i18n/translations';
+import Icon from './Icon.astro';
+
+interface Props {
+  app: CollectionEntry<'apps'>;
+  locale: Locale;
+}
+
+const { app, locale } = Astro.props;
+const t = getTranslations(locale);
+const d = app.data;
+const isAr = locale === 'ar';
+
+const name = isAr ? d.nameAr : d.nameEn;
+const summary = isAr ? d.summaryAr : d.summaryEn;
+const category = isAr ? d.categoryAr : d.categoryEn;
+const features = (isAr ? d.featuresAr : d.featuresEn).slice(0, 3);
+const detailHref = getLocalizedPath(`/apps/${app.id}`, locale);
+---
+
+<article
+  class="surface-card group flex flex-col justify-between rounded-2xl p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-sea-400/70 hover:shadow-md dark:hover:border-sea-400/50"
+  data-platforms={d.platforms.join(',')}
+>
+  <div class="space-y-4">
+    <!-- Top Row: Icon + Title + Badges -->
+    <div class="flex items-start gap-4">
+      <a href={detailHref} class="shrink-0">
+        <img
+          src={d.icon}
+          alt={name}
+          width="60"
+          height="60"
+          loading="lazy"
+          class="h-15 w-15 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] object-cover shadow-sm transition-transform duration-300 group-hover:scale-105"
+        />
+      </a>
+      <div class="min-w-0 flex-1 space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full bg-sea-100/80 px-2.5 py-0.5 text-[11px] font-semibold text-sea-700 dark:bg-sea-900/60 dark:text-sea-300">
+            {category}
+          </span>
+          {
+            d.offlineReady && (
+              <span class="inline-flex items-center gap-1 rounded-full bg-sage-600/12 px-2.5 py-0.5 text-[11px] font-medium text-sage-600 dark:bg-sage-400/15 dark:text-sage-400">
+                <Icon name="wifi-off" class="h-3 w-3" />
+                {t.apps.offlineReady}
+              </span>
+            )
+          }
+        </div>
+        <h3 class="font-heading text-lg font-bold leading-snug text-[var(--text-primary)]">
+          <a href={detailHref} class="transition-colors hover:text-sea-600 dark:hover:text-sea-300">
+            {name}
+          </a>
+        </h3>
+      </div>
+    </div>
+
+    <!-- Quick Summary -->
+    <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+      {summary}
+    </p>
+
+    <!-- Highlights preview -->
+    <ul class="space-y-1.5 border-t border-[var(--border-subtle)] pt-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+      {
+        features.map((feat) => (
+          <li class="flex items-start gap-2">
+            <Icon name="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-sea-600 dark:text-dawn-400" />
+            <span class="line-clamp-2">{feat}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <!-- Footer: Platform pills + Actions -->
+  <div class="mt-5 space-y-4 border-t border-[var(--border-subtle)] pt-4">
+    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
+      {
+        d.links.apkUrl && (
+          <span class="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-subtle)] px-2.5 py-1 text-[var(--text-primary)]">
+            <Icon name="smartphone" class="h-3 w-3 text-sea-600 dark:text-sea-400" />
+            APK {d.links.apkSize ? `(${d.links.apkSize})` : ''}
+          </span>
+        )
+      }
+      {
+        d.links.pwaUrl && (
+          <span class="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-subtle)] px-2.5 py-1 text-[var(--text-primary)]">
+            <Icon name="globe" class="h-3 w-3 text-sea-600 dark:text-sea-400" />
+            PWA
+          </span>
+        )
+      }
+      {
+        d.links.githubUrl && (
+          <span class="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-subtle)] px-2.5 py-1 text-[var(--text-primary)]">
+            <Icon name="github" class="h-3 w-3" />
+            GitHub
+          </span>
+        )
+      }
+      {
+        (d.links.googlePlayUrl || d.links.googlePlayPlanned) && (
+          <span class="inline-flex items-center gap-1 rounded-lg bg-dawn-300/25 px-2.5 py-1 text-dawn-600 dark:bg-dawn-600/20 dark:text-dawn-300">
+            <Icon name="play" class="h-3 w-3" />
+            {d.links.googlePlayUrl ? 'Google Play' : t.apps.googlePlaySoon}
+          </span>
+        )
+      }
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <a
+        href={detailHref}
+        class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-sea-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-sea-700 dark:bg-sea-500 dark:text-night-950 dark:hover:bg-sea-400"
+      >
+        <span>{t.apps.detailsLink}</span>
+        <Icon name={isAr ? 'arrow-left' : 'arrow-right'} class="h-3.5 w-3.5" />
+      </a>
+
+      {
+        d.links.pwaUrl && (
+          <a
+            href={d.links.pwaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-sea-400 hover:text-sea-600 dark:hover:text-sea-300"
+          >
+            <Icon name="external" class="h-3.5 w-3.5" />
+            <span>PWA</span>
+          </a>
+        )
+      }
+
+      {
+        d.links.apkUrl && (
+          <a
+            href={d.links.apkUrl}
+            download
+            class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-sea-400 hover:text-sea-600 dark:hover:text-sea-300"
+          >
+            <Icon name="download" class="h-3.5 w-3.5" />
+            <span>APK</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

@@ -1,0 +1,122 @@
+---
+import { getCollection } from 'astro:content';
+import { getTranslations, type Locale } from '../../i18n/translations';
+import ArticleCard from '../ArticleCard.astro';
+import Icon from '../Icon.astro';
+import NewsletterBox from '../NewsletterBox.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const allTags = Array.from(new Set(articles.flatMap((a) => a.data.tags)));
+---
+
+<div class="space-y-8">
+  <header class="space-y-3 border-b border-[var(--border-subtle)] pb-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h1 class="font-heading text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+        {t.articles.pageTitle}
+      </h1>
+      <a
+        href="/rss.xml"
+        class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-dawn-400 hover:text-dawn-600 dark:hover:text-dawn-300"
+      >
+        <Icon name="rss" class="h-3.5 w-3.5" />
+        <span>RSS</span>
+      </a>
+    </div>
+    <p class="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+      {t.articles.pageDescription}
+    </p>
+
+    {
+      locale === 'en' && t.articles.arabicOnlyNotice && (
+        <div class="rounded-xl border border-sea-400/35 bg-sea-50/80 px-4 py-3 text-xs leading-relaxed text-sea-800 dark:bg-sea-900/35 dark:text-sea-200">
+          {t.articles.arabicOnlyNotice}
+        </div>
+      )
+    }
+
+    <!-- Interactive Tag Filters -->
+    {
+      allTags.length > 0 && (
+        <div class="flex flex-wrap gap-2 pt-2" role="group" aria-label={t.articles.allTags}>
+          <button
+            type="button"
+            data-tag-filter="all"
+            aria-pressed="true"
+            class="tag-filter-btn rounded-xl border border-sea-600 bg-sea-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors dark:border-sea-500 dark:bg-sea-500 dark:text-night-950"
+          >
+            {t.articles.allTags}
+          </button>
+          {allTags.map((tag) => (
+            <button
+              type="button"
+              dir="rtl"
+              lang="ar"
+              data-tag-filter={tag}
+              aria-pressed="false"
+              class="tag-filter-btn rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-sea-400 hover:text-[var(--text-primary)]"
+            >
+              #{tag}
+            </button>
+          ))}
+        </div>
+      )
+    }
+  </header>
+
+  <div id="articles-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2">
+    {articles.map((article) => <ArticleCard article={article} locale={locale} />)}
+  </div>
+
+  <NewsletterBox locale={locale} compact />
+</div>
+
+<script is:inline>
+  (function () {
+    const buttons = document.querySelectorAll('.tag-filter-btn');
+    const cards = document.querySelectorAll('#articles-grid article[data-tags]');
+    if (!buttons.length || !cards.length) return;
+
+    const activeClasses = [
+      'border-sea-600',
+      'bg-sea-600',
+      'text-white',
+      'dark:border-sea-500',
+      'dark:bg-sea-500',
+      'dark:text-night-950',
+    ];
+    const inactiveClasses = [
+      'border-[var(--border-subtle)]',
+      'bg-[var(--bg-surface)]',
+      'text-[var(--text-secondary)]',
+    ];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.tagFilter || 'all';
+        buttons.forEach((b) => {
+          const isCurrent = b === btn;
+          b.setAttribute('aria-pressed', String(isCurrent));
+          activeClasses.forEach((c) => b.classList.toggle(c, isCurrent));
+          inactiveClasses.forEach((c) => b.classList.toggle(c, !isCurrent));
+        });
+
+        cards.forEach((card) => {
+          const tags = (card.dataset.tags || '').split(',');
+          const match = selected === 'all' || tags.includes(selected);
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  })();
+</script>

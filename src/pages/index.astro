@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeView from '../components/views/HomeView.astro';
+import ComingSoonView from '../components/views/ComingSoonView.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  locale="ar"
+  title={SITE.launchingSoon ? 'قريباً الانطلاق' : undefined}
+  pagefindIgnore
+>
+  {SITE.launchingSoon ? <ComingSoonView locale="ar" /> : <HomeView locale="ar" />}
+</BaseLayout>

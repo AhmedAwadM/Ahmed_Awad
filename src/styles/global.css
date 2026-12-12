@@ -1,0 +1,264 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* Enable class-based dark mode (.dark on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Fonts */
+  --font-kufi: 'Noto Kufi Arabic Variable', 'Noto Kufi Arabic', 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-reading: 'IBM Plex Sans Arabic', 'Noto Kufi Arabic Variable', system-ui, sans-serif;
+  --font-latin: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Noto Kufi Arabic Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Nature Palette: Sea, Sky, Mountains, Stars, Sunrise */
+  --color-sea-50: #f2f8fc;
+  --color-sea-100: #e1eff8;
+  --color-sea-200: #c3dfef;
+  --color-sea-300: #8ec3e2;
+  --color-sea-400: #62a8d8;
+  --color-sea-500: #3b82b6;
+  --color-sea-600: #1e5c84;
+  --color-sea-700: #174869;
+  --color-sea-800: #123650;
+  --color-sea-900: #0e263b;
+
+  --color-night-950: #08101b;
+  --color-night-900: #0b1522;
+  --color-night-800: #122133;
+  --color-night-700: #182c42;
+  --color-night-600: #243b54;
+
+  --color-dawn-300: #f0d5a8;
+  --color-dawn-400: #deb072;
+  --color-dawn-500: #c6914b;
+  --color-dawn-600: #a4702f;
+
+  --color-sage-400: #6ba38a;
+  --color-sage-600: #3e6b59;
+}
+
+@layer base {
+  :root {
+    --bg-canvas: #f6f9fc;
+    --bg-surface: #ffffff;
+    --bg-subtle: #ebf2f7;
+    --border-subtle: #d5e2ec;
+    --text-primary: #132337;
+    --text-secondary: #4a6075;
+    --accent-primary: #1e5c84;
+    --accent-sky: #3b82b6;
+    --accent-dawn: #b8813d;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg-canvas: #0b1522;
+    --bg-surface: #122133;
+    --bg-subtle: #182c42;
+    --border-subtle: #243b54;
+    --text-primary: #ecf3f9;
+    --text-secondary: #98b0c6;
+    --accent-primary: #62a8d8;
+    --accent-sky: #84bfe6;
+    --accent-dawn: #deb072;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  html[lang='ar'] body {
+    font-family: var(--font-kufi);
+  }
+
+  html[lang='en'] body {
+    font-family: var(--font-latin);
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Subtle starry night atmosphere in dark mode & misty sky horizon in light mode */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(59, 130, 182, 0.10), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 85% 15%, rgba(198, 145, 75, 0.06), transparent 65%);
+  }
+
+  .dark body::before {
+    background:
+      radial-gradient(1.2px 1.2px at 14% 18%, rgba(236, 243, 249, 0.45), transparent),
+      radial-gradient(1.5px 1.5px at 78% 12%, rgba(240, 213, 168, 0.55), transparent),
+      radial-gradient(1px 1px at 42% 9%, rgba(236, 243, 249, 0.35), transparent),
+      radial-gradient(1.2px 1.2px at 64% 24%, rgba(236, 243, 249, 0.3), transparent),
+      radial-gradient(1px 1px at 88% 28%, rgba(132, 191, 230, 0.4), transparent),
+      radial-gradient(1.2px 1.2px at 26% 32%, rgba(236, 243, 249, 0.25), transparent),
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(59, 130, 182, 0.18), transparent 70%),
+      radial-gradient(ellipse 45% 35% at 15% 20%, rgba(222, 176, 114, 0.07), transparent 65%);
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-kufi);
+  }
+
+  html[lang='en'] h1,
+  html[lang='en'] h2,
+  html[lang='en'] h3,
+  html[lang='en'] h4,
+  html[lang='en'] .font-heading {
+    font-family: var(--font-latin);
+  }
+}
+
+/* Long-form Arabic reading typography (IBM Plex Sans Arabic body + Noto Kufi Arabic headings) */
+.article-prose {
+  font-family: var(--font-reading);
+  font-size: 1.125rem;
+  line-height: 2;
+  color: var(--text-primary);
+}
+
+.article-prose h2,
+.article-prose h3,
+.article-prose h4 {
+  font-family: var(--font-kufi);
+  scroll-margin-top: 5.5rem;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.article-prose h2 {
+  margin-top: 2.4em;
+  margin-bottom: 0.85em;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.article-prose h3 {
+  margin-top: 1.8em;
+  margin-bottom: 0.65em;
+}
+
+.article-prose p {
+  margin-top: 0;
+  margin-bottom: 1.45em;
+}
+
+.article-prose a {
+  color: var(--accent-primary);
+  text-decoration-color: color-mix(in srgb, var(--accent-primary) 40%, transparent);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.article-prose a:hover {
+  color: var(--accent-sky);
+  text-decoration-color: var(--accent-sky);
+}
+
+.article-prose blockquote {
+  border-inline-start: 3px solid var(--accent-dawn);
+  border-left: none;
+  background-color: var(--bg-subtle);
+  padding: 1rem 1.35rem;
+  border-radius: 0.75rem;
+  font-style: normal;
+  color: var(--text-primary);
+  margin-block: 1.75rem;
+}
+
+.article-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.article-prose ul,
+.article-prose ol {
+  padding-inline-start: 1.5rem;
+}
+
+.article-prose li::marker {
+  color: var(--accent-primary);
+}
+
+.article-prose hr {
+  border-color: var(--border-subtle);
+  margin-block: 2.5rem;
+}
+
+.article-prose code:not(pre code) {
+  font-family: var(--font-mono);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.375rem;
+  padding: 0.12rem 0.4rem;
+  font-size: 0.875em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.article-prose pre {
+  direction: ltr;
+  text-align: left;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-subtle);
+  padding: 1.15rem 1.25rem;
+  overflow-x: auto;
+}
+
+/* Shiki dual theme support */
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Surface utility classes */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-sky);
+  outline-offset: 2px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--text-secondary) 30%, transparent);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--text-secondary) 50%, transparent);
+}

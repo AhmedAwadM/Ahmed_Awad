@@ -1,0 +1,130 @@
+---
+import { SITE } from '../../config/site';
+import { getTranslations, type Locale } from '../../i18n/translations';
+import Icon from '../Icon.astro';
+import NewsletterBox from '../NewsletterBox.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const isAr = locale === 'ar';
+---
+
+<div class="space-y-12">
+  <!-- Personal Story Header -->
+  <section class="surface-card overflow-hidden rounded-3xl shadow-sm">
+    <div class="relative aspect-[16/9] w-full sm:aspect-[16/8.2]">
+      <img
+        src={SITE.heroImage}
+        alt=""
+        class="h-full w-full object-cover object-center"
+      />
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[var(--bg-surface)] via-[color-mix(in_srgb,var(--bg-surface)_35%,transparent)] to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 space-y-5 px-6 pb-8 pt-2 sm:px-10 sm:pb-10">
+      <div class="inline-flex items-center gap-2 rounded-full bg-sea-100/90 px-3.5 py-1 text-xs font-semibold text-sea-700 dark:bg-night-700 dark:text-dawn-300">
+        <span>{isAr ? SITE.nameAr : SITE.nameEn}</span>
+        <span>·</span>
+        <span>{isAr ? SITE.mottoAr : SITE.mottoEn}</span>
+      </div>
+
+      <h1 class="font-heading text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+        {t.about.storyTitle}
+      </h1>
+
+      <blockquote class="rounded-2xl border-s-4 border-dawn-500 bg-[var(--bg-subtle)] px-5 py-4">
+        <p class="font-heading text-base font-semibold text-[var(--text-primary)] sm:text-lg">
+          {isAr ? `﴿${SITE.verseAr}﴾` : `"${SITE.verseEn}"`}
+        </p>
+        <p class="mt-1 text-xs text-[var(--text-secondary)]">
+          {isAr ? SITE.verseRefAr : SITE.verseRefEn}
+        </p>
+      </blockquote>
+
+      <div
+        class="space-y-4 text-base leading-relaxed text-[var(--text-secondary)]"
+        style={isAr ? 'font-family: var(--font-reading); font-size: 1.08rem; line-height: 1.95;' : undefined}
+      >
+        {t.about.storyParagraphs.map((para) => <p>{para}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interests Section -->
+  <section class="space-y-5">
+    <div class="space-y-1">
+      <h2 class="font-heading text-2xl font-bold text-[var(--text-primary)]">
+        {t.about.interestsTitle}
+      </h2>
+      <p class="text-sm text-[var(--text-secondary)]">{t.about.interestsSubtitle}</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {
+        SITE.interests.map((interest) => (
+          <div class="surface-card rounded-2xl p-6 transition-colors hover:border-sea-400/70">
+            <div class="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sea-100/80 text-sea-700 dark:bg-night-700 dark:text-dawn-300">
+              <Icon name={interest.icon} class="h-5 w-5" />
+            </div>
+            <h3 class="font-heading text-base font-bold text-[var(--text-primary)]">
+              {isAr ? interest.titleAr : interest.titleEn}
+            </h3>
+            <p
+              class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]"
+              style={isAr ? 'font-family: var(--font-reading);' : undefined}
+            >
+              {isAr ? interest.descriptionAr : interest.descriptionEn}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Contact Section (Telegram, LinkedIn, WhatsApp, GitHub) -->
+  <section class="space-y-5">
+    <div class="space-y-1">
+      <h2 class="font-heading text-2xl font-bold text-[var(--text-primary)]">
+        {t.about.contactTitle}
+      </h2>
+      <p class="text-sm text-[var(--text-secondary)]">{t.about.contactSubtitle}</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {
+        SITE.social.map((item) => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="surface-card group flex items-center justify-between gap-4 rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:border-sea-400 hover:shadow-sm"
+          >
+            <div class="flex items-center gap-3.5">
+              <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sea-100/80 text-sea-700 transition-colors group-hover:bg-sea-600 group-hover:text-white dark:bg-night-700 dark:text-sea-300 dark:group-hover:bg-sea-500 dark:group-hover:text-night-950">
+                <Icon name={item.id} class="h-5 w-5" />
+              </span>
+              <div>
+                <p class="font-heading text-sm font-bold text-[var(--text-primary)]">
+                  {isAr ? item.labelAr : item.labelEn}
+                </p>
+                <p class="text-xs text-[var(--text-secondary)]">
+                  {isAr ? item.handleAr : item.handleEn}
+                </p>
+              </div>
+            </div>
+            <Icon
+              name="external"
+              class="h-4 w-4 text-[var(--text-secondary)] transition-colors group-hover:text-sea-600 dark:group-hover:text-sea-300"
+            />
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <NewsletterBox locale={locale} compact />
+</div>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AboutView from '../../components/views/AboutView.astro';
+import ComingSoonView from '../../components/views/ComingSoonView.astro';
+import { SITE } from '../../config/site';
+import { getTranslations } from '../../i18n/translations';
+
+const t = getTranslations('en');
+---
+
+<BaseLayout
+  locale="en"
+  title={SITE.launchingSoon ? 'Launching Soon' : t.about.pageTitle}
+  description={SITE.launchingSoon ? SITE.taglineEn : t.about.pageDescription}
+  pagefindIgnore
+>
+  {SITE.launchingSoon ? <ComingSoonView locale="en" /> : <AboutView locale="en" />}
+</BaseLayout>
