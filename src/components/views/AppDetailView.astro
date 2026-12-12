@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate, getLocalizedPath, getTranslations, type Locale } from '../../i18n/translations';
+import { formatDate, getLocalizedPath, getTranslations, withBase, type Locale } from '../../i18n/translations';
 import Icon from '../Icon.astro';
 
 interface Props {
@@ -39,7 +39,7 @@ const backHref = getLocalizedPath('/apps', locale);
   <header class="surface-card rounded-3xl p-6 shadow-sm sm:p-8 md:p-10">
     <div class="flex flex-col gap-6 md:flex-row md:items-start">
       <img
-        src={d.icon}
+        src={withBase(d.icon)}
         alt={name}
         width="96"
         height="96"
@@ -197,7 +197,7 @@ const backHref = getLocalizedPath('/apps', locale);
           {d.screenshots.map((shot) => (
             <figure class="surface-card overflow-hidden rounded-2xl p-3">
               <img
-                src={shot.src}
+                src={withBase(shot.src)}
                 alt={isAr ? shot.altAr : shot.altEn}
                 loading="lazy"
                 class="w-full rounded-xl bg-[var(--bg-subtle)] object-contain"

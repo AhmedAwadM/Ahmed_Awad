@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { getTranslations, type Locale } from '../../i18n/translations';
+import { getTranslations, withBase, type Locale } from '../../i18n/translations';
 import ArticleCard from '../ArticleCard.astro';
 import Icon from '../Icon.astro';
 import NewsletterBox from '../NewsletterBox.astro';
@@ -26,7 +26,7 @@ const allTags = Array.from(new Set(articles.flatMap((a) => a.data.tags)));
         {t.articles.pageTitle}
       </h1>
       <a
-        href="/rss.xml"
+        href={withBase('/rss.xml')}
         class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-dawn-400 hover:text-dawn-600 dark:hover:text-dawn-300"
       >
         <Icon name="rss" class="h-3.5 w-3.5" />

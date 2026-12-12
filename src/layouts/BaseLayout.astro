@@ -8,7 +8,7 @@ import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 
 import { SITE } from '../config/site';
-import { getAlternateLocalePath, getTranslations, type Locale } from '../i18n/translations';
+import { getAlternateLocalePath, getTranslations, withBase, type Locale } from '../i18n/translations';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchModal from '../components/SearchModal.astro';
@@ -42,7 +42,7 @@ const currentPath = Astro.url.pathname;
 const canonicalUrl = new URL(currentPath, Astro.site || 'https://ahmedawadm.github.io').toString();
 const alternatePath = getAlternateLocalePath(currentPath, locale);
 const alternateUrl = new URL(alternatePath, Astro.site || 'https://ahmedawadm.github.io').toString();
-const ogImageUrl = new URL(ogImage, Astro.site || 'https://ahmedawadm.github.io').toString();
+const ogImageUrl = new URL(withBase(ogImage), Astro.site || 'https://ahmedawadm.github.io').toString();
 ---
 
 <!doctype html>
@@ -51,11 +51,11 @@ const ogImageUrl = new URL(ogImage, Astro.site || 'https://ahmedawadm.github.io'
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang={locale === 'ar' ? 'en' : 'ar'} href={alternateUrl} />
     <link rel="alternate" hreflang={locale} href={canonicalUrl} />
-    <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={siteName} href={withBase('/rss.xml')} />
 
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />

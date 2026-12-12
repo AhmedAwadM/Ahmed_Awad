@@ -3,8 +3,9 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // غيّر هذا الرابط عند ربط دومينك الشخصي أو GitHub Pages
+  // غيّر هذا الرابط عند ربط دومينك الشخصي
   site: 'https://ahmedawadm.github.io',
+  base: '/Ma_Sa3a',
   integrations: [
     sitemap({
       i18n: {

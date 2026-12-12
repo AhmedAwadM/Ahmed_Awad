@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { calculateReadingTime, formatDate, getTranslations, type Locale } from '../i18n/translations';
+import { calculateReadingTime, formatDate, getTranslations, withBase, type Locale } from '../i18n/translations';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -12,7 +12,7 @@ const { article, locale } = Astro.props;
 const t = getTranslations(locale);
 const d = article.data;
 const readingMinutes = calculateReadingTime(article.body || '');
-const href = `/articles/${article.id}`;
+const href = withBase(`/articles/${article.id}`);
 ---
 
 <article

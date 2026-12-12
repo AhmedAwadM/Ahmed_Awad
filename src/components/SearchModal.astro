@@ -1,5 +1,5 @@
 ---
-import { getTranslations, type Locale } from '../i18n/translations';
+import { getTranslations, withBase, type Locale } from '../i18n/translations';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -22,6 +22,7 @@ const t = getTranslations(locale);
   data-empty={t.search.empty}
   data-no-results={t.search.noResults}
   data-dev-fallback={t.search.devFallback}
+  data-pagefind-path={withBase('/pagefind/pagefind.js')}
 >
   <div
     class="surface-card w-full max-w-xl overflow-hidden rounded-2xl shadow-2xl ring-1 ring-sea-500/15"
@@ -80,7 +81,7 @@ const t = getTranslations(locale);
       if (pagefind || pagefindAttempted) return pagefind;
       pagefindAttempted = true;
       try {
-        const pfPath = '/pagefind/pagefind.js';
+        const pfPath = modal.dataset.pagefindPath || '/pagefind/pagefind.js';
         pagefind = await import(/* @vite-ignore */ pfPath);
         if (pagefind && typeof pagefind.init === 'function') {
           await pagefind.init();

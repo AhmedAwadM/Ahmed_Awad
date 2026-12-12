@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../config/site';
+import { withBase } from '../i18n/translations';
 ---
 
 <BaseLayout locale="ar" title="الصفحة غير موجودة" pagefindIgnore>
@@ -17,14 +18,14 @@ import { SITE } from '../config/site';
     </p>
     <div class="mt-6 flex flex-wrap justify-center gap-3">
       <a
-        href="/"
+        href={withBase('/')}
         class="inline-flex items-center gap-2 rounded-xl bg-sea-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sea-700 dark:bg-sea-500 dark:text-night-950"
       >
         <span>الرئيسية</span>
         <Icon name="arrow-left" class="h-4 w-4" />
       </a>
       <a
-        href="/en/"
+        href={withBase('/en/')}
         class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-sea-400"
       >
         <span>English Home</span>

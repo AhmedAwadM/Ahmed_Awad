@@ -256,27 +256,48 @@ export function getTranslations(locale: Locale) {
   return ui[locale];
 }
 
+const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+
+export function withBase(path: string): string {
+  if (!path || /^(https?:)?\/\//.test(path) || path.startsWith('mailto:') || path.startsWith('tel:')) {
+    return path;
+  }
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  if (BASE_PREFIX && (clean === BASE_PREFIX || clean.startsWith(`${BASE_PREFIX}/`))) {
+    return clean;
+  }
+  return `${BASE_PREFIX}${clean}` || '/';
+}
+
+export function stripBase(pathname: string): string {
+  if (BASE_PREFIX && (pathname === BASE_PREFIX || pathname.startsWith(`${BASE_PREFIX}/`))) {
+    return pathname.slice(BASE_PREFIX.length) || '/';
+  }
+  return pathname || '/';
+}
+
 export function getLocalizedPath(path: string, locale: Locale): string {
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
   if (locale === 'ar') {
-    return cleanPath;
+    return withBase(cleanPath);
   }
-  return cleanPath === '/' ? '/en/' : `/en${cleanPath}`;
+  return withBase(cleanPath === '/' ? '/en/' : `/en${cleanPath}`);
 }
 
 export function getAlternateLocalePath(currentPathname: string, currentLocale: Locale): string {
+  const normalized = stripBase(currentPathname);
   // Articles are Arabic-only: switching from an individual Arabic article to EN leads to /en/articles
   if (currentLocale === 'ar') {
-    if (currentPathname.startsWith('/articles/') && currentPathname !== '/articles/') {
-      return '/en/articles';
+    if (normalized.startsWith('/articles/') && normalized !== '/articles/') {
+      return withBase('/en/articles');
     }
-    if (currentPathname === '/' || currentPathname === '') {
-      return '/en/';
+    if (normalized === '/' || normalized === '') {
+      return withBase('/en/');
     }
-    return `/en${currentPathname.startsWith('/') ? currentPathname : `/${currentPathname}`}`;
+    return withBase(`/en${normalized.startsWith('/') ? normalized : `/${normalized}`}`);
   } else {
-    const stripped = currentPathname.replace(/^\/en(?=\/|$)/, '') || '/';
-    return stripped;
+    const stripped = normalized.replace(/^\/en(?=\/|$)/, '') || '/';
+    return withBase(stripped);
   }
 }
 

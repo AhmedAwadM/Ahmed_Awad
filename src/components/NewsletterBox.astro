@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../config/site';
-import { getTranslations, type Locale } from '../i18n/translations';
+import { getTranslations, withBase, type Locale } from '../i18n/translations';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -63,7 +63,7 @@ const hasAction = Boolean(SITE.newsletter.actionUrl);
 
       <div class="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
         <Icon name="rss" class="h-3.5 w-3.5 text-dawn-500 dark:text-dawn-300" />
-        <a href="/rss.xml" class="underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[var(--text-primary)]">
+        <a href={withBase('/rss.xml')} class="underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[var(--text-primary)]">
           {t.newsletter.rssLabel}
         </a>
       </div>

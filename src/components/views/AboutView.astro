@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../../config/site';
-import { getTranslations, type Locale } from '../../i18n/translations';
+import { getTranslations, withBase, type Locale } from '../../i18n/translations';
 import Icon from '../Icon.astro';
 import NewsletterBox from '../NewsletterBox.astro';
 
@@ -18,7 +18,7 @@ const isAr = locale === 'ar';
   <section class="surface-card overflow-hidden rounded-3xl shadow-sm">
     <div class="relative aspect-[16/9] w-full sm:aspect-[16/8.2]">
       <img
-        src={SITE.heroImage}
+        src={withBase(SITE.heroImage)}
         alt=""
         class="h-full w-full object-cover object-center"
       />

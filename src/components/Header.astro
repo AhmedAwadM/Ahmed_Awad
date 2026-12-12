@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../config/site';
-import { getAlternateLocalePath, getLocalizedPath, getTranslations, type Locale } from '../i18n/translations';
+import { getAlternateLocalePath, getLocalizedPath, getTranslations, stripBase, withBase, type Locale } from '../i18n/translations';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -23,7 +23,8 @@ const navItems = isLaunchingSoon
     ];
 
 function isActive(itemMatch: string): boolean {
-  const normalized = currentPath.endsWith('/') && currentPath.length > 1 ? currentPath.slice(0, -1) : currentPath;
+  const baseStripped = stripBase(currentPath);
+  const normalized = baseStripped.endsWith('/') && baseStripped.length > 1 ? baseStripped.slice(0, -1) : baseStripped;
   const target = itemMatch.endsWith('/') && itemMatch.length > 1 ? itemMatch.slice(0, -1) : itemMatch;
   if (target === '/' || target === '/en') {
     return normalized === target || normalized === `${target}/`;
@@ -43,7 +44,7 @@ function isActive(itemMatch: string): boolean {
       class="group flex items-center gap-2.5 text-[var(--text-primary)] transition-opacity hover:opacity-90"
     >
       <img
-        src="/favicon.svg"
+        src={withBase('/favicon.svg')}
         alt=""
         width="34"
         height="34"

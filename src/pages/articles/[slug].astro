@@ -7,7 +7,7 @@ import NewsletterBox from '../../components/NewsletterBox.astro';
 import CusdisComments from '../../components/CusdisComments.astro';
 import Icon from '../../components/Icon.astro';
 import { SITE } from '../../config/site';
-import { calculateReadingTime, formatDate, getTranslations } from '../../i18n/translations';
+import { calculateReadingTime, formatDate, getTranslations, withBase } from '../../i18n/translations';
 
 export async function getStaticPaths() {
   if (SITE.launchingSoon) return [];
@@ -30,7 +30,7 @@ const { Content, headings } = await render(article);
 const t = getTranslations('ar');
 const d = article.data;
 const readingMinutes = calculateReadingTime(article.body || '');
-const articleUrl = new URL(`/articles/${article.id}`, Astro.site || 'https://ahmedawadm.github.io').toString();
+const articleUrl = new URL(withBase(`/articles/${article.id}`), Astro.site || 'https://ahmedawadm.github.io').toString();
 const hasToc = headings.some((h) => h.depth === 2 || h.depth === 3);
 ---
 
@@ -55,7 +55,7 @@ const hasToc = headings.some((h) => h.depth === 2 || h.depth === 3);
     <!-- Back Link -->
     <div data-pagefind-ignore>
       <a
-        href="/articles"
+        href={withBase('/articles')}
         class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-sea-600 dark:hover:text-sea-300"
       >
         <Icon name="arrow-right" class="h-4 w-4" />
@@ -129,7 +129,7 @@ const hasToc = headings.some((h) => h.depth === 2 || h.depth === 3);
               >
                 {prevArticle ? (
                   <a
-                    href={`/articles/${prevArticle.id}`}
+                    href={withBase(`/articles/${prevArticle.id}`)}
                     class="surface-card group rounded-2xl p-4 transition-colors hover:border-sea-400"
                   >
                     <span class="text-xs font-medium text-[var(--text-secondary)]">{t.articles.prevArticle}</span>
@@ -142,7 +142,7 @@ const hasToc = headings.some((h) => h.depth === 2 || h.depth === 3);
                 )}
                 {nextArticle && (
                   <a
-                    href={`/articles/${nextArticle.id}`}
+                    href={withBase(`/articles/${nextArticle.id}`)}
                     class="surface-card group rounded-2xl p-4 text-end transition-colors hover:border-sea-400"
                   >
                     <span class="text-xs font-medium text-[var(--text-secondary)]">{t.articles.nextArticle}</span>

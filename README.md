@@ -1,6 +1,6 @@
 # أحمد عوض — مــا سعى (Ahmed Awad — Ma Sa'a)
 
-الموقع الشخصي لأحمد عوض، مبني باستخدام **Astro 5** و**Tailwind CSS v4** و**Pagefind** للبحث الفوري، ومنشور على GitHub Pages عبر الرابط: https://ahmedawadm.github.io/
+الموقع الشخصي لأحمد عوض، مبني باستخدام **Astro 5** و**Tailwind CSS v4** و**Pagefind** للبحث الفوري، ومنشور على GitHub Pages عبر الرابط: https://ahmedawadm.github.io/Ma_Sa3a/
 
 ## التشغيل والبناء محلياً
 

@@ -2,6 +2,7 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config/site';
+import { withBase } from '../i18n/translations';
 
 export async function GET(context: APIContext) {
   const articles = SITE.launchingSoon
@@ -18,7 +19,7 @@ export async function GET(context: APIContext) {
       title: article.data.title,
       pubDate: article.data.pubDate,
       description: article.data.description,
-      link: `/articles/${article.id}/`,
+      link: withBase(`/articles/${article.id}/`),
       categories: [article.data.category, ...article.data.tags],
     })),
     customData: '<language>ar</language>',
