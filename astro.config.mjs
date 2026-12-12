@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   // غيّر هذا الرابط عند ربط دومينك الشخصي
   site: 'https://ahmedawadm.github.io',
-  base: '/Ma_Sa3a',
+  base: '/Ahmed_Awad',
   integrations: [
     sitemap({
       i18n: {
